@@ -1,0 +1,209 @@
+/* ============================================================
+   MindfulChat — Global Design Tokens & Reset
+   Palette: Deep Navy Space + Periwinkle + Sage/Sand warmth
+   Typography: Plus Jakarta Sans (utility) + DM Serif Display (identity)
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+:root {
+  /* — Color Tokens — */
+  --bg-base:          #0F1624;
+  --bg-sidebar:       #1A2438;
+  --bg-card:          #243147;
+  --bg-card-hover:    #2C3B58;
+  --bg-input:         #1E2D45;
+  --bg-overlay:       rgba(15, 22, 36, 0.75);
+
+  --msg-ai:           #1E2E3A;
+  --msg-ai-border:    rgba(200, 214, 184, 0.15);
+  --msg-user:         #1F2C40;
+  --msg-user-border:  rgba(168, 184, 255, 0.2);
+
+  --accent-primary:   #7B8CDE;
+  --accent-highlight: #A8B8FF;
+  --accent-sage:      #C8D6B8;
+  --accent-sand:      #E8D5C4;
+  --accent-danger:    #E08080;
+  --accent-success:   #80C8A0;
+
+  --text-primary:     #E8EDF5;
+  --text-secondary:   #9AAAC4;
+  --text-muted:       #5A6D8A;
+  --text-sage:        #A8BF98;
+  --text-sand:        #C4A888;
+
+  --divider:          rgba(123, 140, 222, 0.12);
+  --focus-ring:       rgba(168, 184, 255, 0.4);
+
+  /* — Typography — */
+  --font-body:        'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display:     'DM Serif Display', Georgia, serif;
+
+  --text-xs:   0.688rem;  /* 11px */
+  --text-sm:   0.813rem;  /* 13px */
+  --text-base: 0.938rem;  /* 15px */
+  --text-md:   1.063rem;  /* 17px */
+  --text-lg:   1.25rem;   /* 20px */
+  --text-xl:   1.5rem;    /* 24px */
+  --text-2xl:  2rem;      /* 32px */
+
+  /* — Spacing — */
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-5:  1.25rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* — Border Radius — */
+  --radius-sm:   6px;
+  --radius-md:   12px;
+  --radius-lg:   18px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* — Shadows — */
+  --shadow-sm:  0 1px 4px rgba(0, 0, 0, 0.25);
+  --shadow-md:  0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(123, 140, 222, 0.2);
+
+  /* — Transitions — */
+  --ease-calm:  cubic-bezier(0.4, 0, 0.2, 1);
+  --duration:   0.4s;
+  --duration-fast: 0.2s;
+}
+
+/* — Reset — */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* — Text overflow protection (global) — */
+p, span, div, h1, h2, h3, h4, h5, h6, label, button, a, li {
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+/* — Focus styles — */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* — Scrollbar styling — */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(123, 140, 222, 0.25);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(123, 140, 222, 0.4);
+}
+
+/* — Reduced motion — */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* — Breathing pulse animation (signature element) — */
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.2;
+  }
+}
+
+@keyframes breatheInner {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.15;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dotPulse {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1);   opacity: 1;   }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}

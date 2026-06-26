@@ -1,0 +1,29 @@
+{
+  "name": "mindfulchat-backend",
+  "version": "1.0.0",
+  "description": "Backend API gateway for MindfulChat Mental Health Companion",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --dns-result-order=ipv4first src/server.js",
+    "dev": "node --dns-result-order=ipv4first --watch src/server.js",
+    "test": "jest --detectOpenHandles --forceExit"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mongoose": "^8.8.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "joi": "^17.13.0",
+    "axios": "^1.7.0",
+    "cors": "^2.8.5",
+    "helmet": "^8.0.0",
+    "express-rate-limit": "^7.4.0",
+    "dotenv": "^16.4.0",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0",
+    "mongodb-memory-server": "^10.0.0"
+  }
+}

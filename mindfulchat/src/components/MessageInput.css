@@ -1,0 +1,258 @@
+/* ============================================================
+   MessageInput.css
+   ============================================================ */
+
+.input-area {
+  flex-shrink: 0;
+  border-top: 1px solid var(--divider);
+  background: var(--bg-sidebar);
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  position: relative;
+}
+
+/* Input row */
+.input-row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+/* Textarea */
+.chat-textarea {
+  flex: 1;
+  min-height: 44px;
+  max-height: 120px;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-input);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  resize: none;
+  overflow-y: auto;
+  transition: border-color var(--duration-fast) var(--ease-calm),
+              box-shadow var(--duration-fast) var(--ease-calm);
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.chat-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.chat-textarea:hover {
+  border-color: rgba(123, 140, 222, 0.3);
+}
+
+.chat-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.chat-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mood button */
+.btn-mood {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-input);
+  border: 1px solid var(--divider);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-calm);
+  flex-shrink: 0;
+  font-size: 18px;
+}
+
+.btn-mood:hover,
+.btn-mood.active {
+  background: var(--bg-card);
+  color: var(--accent-primary);
+  border-color: rgba(123, 140, 222, 0.3);
+}
+
+.btn-mood.has-mood {
+  background: rgba(123, 140, 222, 0.08);
+  border-color: rgba(123, 140, 222, 0.25);
+}
+
+/* Send button */
+.btn-send {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--duration) var(--ease-calm);
+  flex-shrink: 0;
+}
+
+.btn-send:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-send.ready {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--bg-base);
+  box-shadow: 0 2px 12px rgba(123, 140, 222, 0.35);
+}
+
+.btn-send.ready:hover {
+  background: var(--accent-highlight);
+  border-color: var(--accent-highlight);
+  transform: scale(1.05);
+}
+
+.btn-send.ready:active {
+  transform: scale(0.96);
+}
+
+/* Mood popover */
+.mood-popover {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: var(--space-5);
+  background: var(--bg-sidebar);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-lg);
+  padding: var(--space-4) var(--space-5);
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideUp 0.25s var(--ease-calm) both;
+  z-index: 20;
+}
+
+.mood-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+  font-weight: 500;
+}
+
+.mood-options {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.mood-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3);
+  background: var(--bg-card);
+  border: 1px solid var(--divider);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-calm);
+  min-width: 52px;
+}
+
+.mood-option:hover {
+  background: var(--bg-card-hover);
+  border-color: rgba(123, 140, 222, 0.3);
+}
+
+.mood-option.selected {
+  background: rgba(123, 140, 222, 0.1);
+  border-color: var(--accent-primary);
+}
+
+.mood-emoji {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.mood-name {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Mood badge */
+.mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px var(--space-3);
+  background: rgba(123, 140, 222, 0.08);
+  border: 1px solid rgba(123, 140, 222, 0.2);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  color: var(--accent-highlight);
+  animation: fadeIn 0.2s var(--ease-calm) both;
+}
+
+.mood-badge-clear {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  border-radius: 50%;
+  transition: color var(--duration-fast) var(--ease-calm);
+}
+
+.mood-badge-clear:hover {
+  color: var(--text-primary);
+}
+
+/* Hint */
+.input-hint {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  text-align: center;
+  padding-top: var(--space-1);
+}
+
+.hint-link {
+  color: var(--accent-danger);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.hint-link:hover {
+  text-decoration: underline;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .input-area {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .mood-popover {
+    left: var(--space-4);
+    right: var(--space-4);
+  }
+
+  .mood-options {
+    justify-content: space-between;
+  }
+
+  .chat-textarea {
+    font-size: 16px; /* Prevent iOS zoom */
+  }
+}
